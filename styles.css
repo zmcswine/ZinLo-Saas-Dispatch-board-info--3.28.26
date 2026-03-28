@@ -1,0 +1,18 @@
+function submitDemo(event) {
+  event.preventDefault();
+  const form = event.target;
+  const name = form.name.value.trim();
+  const company = form.company.value.trim();
+  const email = form.email.value.trim();
+  const status = document.getElementById('form-status');
+
+  const subject = encodeURIComponent(`Zinfinite Demo Request - ${company}`);
+  const body = encodeURIComponent(
+    `Name: ${name}\nCompany: ${company}\nEmail: ${email}\n\nI would like a demo of Zinfinite Logistics.`
+  );
+
+  status.textContent = 'Opening your email app to send the demo request...';
+  window.location.href = `mailto:sales@zinfinite.com?subject=${subject}&body=${body}`;
+  form.reset();
+  return false;
+}
